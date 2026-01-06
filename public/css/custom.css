@@ -1,0 +1,22 @@
+
+
+.img-fluid 
+{
+    width: 98.5%; 
+    height: auto; 
+    border-radius: 2.5%;
+    border-style: solid;
+    border-color: gainsboro;
+}
+.background-gray
+{
+    background-color: gainsboro;
+    border-radius: 2.5%;
+}
+.container-settings
+{
+    background-color: gainsboro;
+    border-radius: 2.5%;
+    border-style: solid ;
+    border-color: gray;
+}

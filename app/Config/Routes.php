@@ -1,0 +1,66 @@
+<?php
+
+namespace Config;
+
+// Create a new instance of our RouteCollection class.
+$routes = Services::routes();
+
+
+// Load the system's routing file first, so that the app and ENVIRONMENT
+// can override as needed.
+if (file_exists(SYSTEMPATH . 'Config/Routes.php')) {
+    require SYSTEMPATH . 'Config/Routes.php';
+}
+//$routes->get('test_view', [FunctionController::class, 'test_view']); //when someone visits the 'test_view' url, the system will use the test_view() method from news class.;
+/*
+ * --------------------------------------------------------------------
+ * Router Setup
+ * --------------------------------------------------------------------
+ */
+$routes->setDefaultNamespace('App\Controllers');
+$routes->setDefaultController('PostController');
+$routes->setDefaultMethod('index');
+$routes->setTranslateURIDashes(false);
+$routes->set404Override();
+$routes->setAutoRoute(false);
+
+/*
+ * --------------------------------------------------------------------
+ * Route Definitions
+ * --------------------------------------------------------------------
+ */
+
+// We get a performance increase by specifying the default
+// route since we don't have to scan directories.
+$routes->get('test_view','PostController::test_view');
+$routes->get('ack', 'PostController::test_view');
+$routes->get('/', 'PostController::index');
+$routes->post('post/add', 'PostController::add');
+$routes->get('post/fetchPostImages/(:num)', 'PostController::fetchPostImages/$1');
+$routes->get('post/deleteSelectedImage/(:segment)', 'PostController::deleteSelectedImage/$1');
+$routes->get('post/fetch', 'PostController::fetch');
+$routes->get('post/edit/(:num)', 'PostController::edit/$1');
+$routes->get('post/delete/(:num)', 'PostController::delete/$1');
+$routes->get('post/detail/(:num)', 'PostController::detail/$1');
+$routes->post('post/update', 'PostController::update');
+$routes->get('post/fetchingTags', 'PostController::fetchingTags');
+$routes->get('post/GatheringMarked/(:any)', 'PostController::GatheringAndFetch/$1');
+
+$routes->get('categories/take', 'CategoriesController::TakingCategories');
+
+/*
+ * --------------------------------------------------------------------
+ * Additional Routing
+ * --------------------------------------------------------------------
+ *
+ * There will often be times that you need additional routing and you
+ * need it to be able to override any defaults in this file. Environment
+ * based routes is one such time. require() additional route files here
+ * to make that happen.
+ *
+ * You will have access to the $routes object within that file without
+ * needing to reload it.
+ */
+if (file_exists(APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php')) {
+    require APPPATH . 'Config/' . ENVIRONMENT . '/Routes.php';
+}
